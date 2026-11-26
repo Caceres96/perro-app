@@ -1,0 +1,95 @@
+// Programa de 6 semanas. Redacción original, inspirada en Pat Miller,
+// "The Power of Positive Dog Training" (2.ª ed., 2008), caps. 9-15.
+// Cada ejercicio avanza por 4 niveles; se sube de nivel con 8 aciertos de cada 10.
+window.PROGRAMA = {
+ui: {
+  es: {
+    title: 'Programa', intro: 'Seis semanas. Cada ejercicio tiene 4 niveles: sube de nivel cuando lo consiga 8 de cada 10 veces.',
+    week: 'Semana', locked: 'Se desbloquea cuando todos los ejercicios de la semana anterior lleguen al nivel 3.',
+    level: (n) => 'Nivel ' + n + ' de 4', mastered: 'Dominado',
+    levels: ['Consíguelo con ayuda (premio o gesto) en un lugar tranquilo.', 'Añade la palabra justo antes de que lo haga.', 'Pídelo solo con la palabra, sin ayuda.', 'Pídelo en otro lugar o con distracciones.'],
+    goal: 'Objetivo', steps: 'Cómo hacerlo', tip: 'Si cuesta', practice: 'Practicar ahora', back: 'Volver',
+    todayTitle: 'Ejercicios de hoy', doneToday: 'Hecho hoy', allDone: '¡Plan de hoy terminado! Descansad y jugad un rato.',
+    noDiag: 'Haz el diagnóstico para adaptar el plan. Mientras tanto empiezas por la semana 1.',
+    did: 'Lo hizo', didSub: 'marca y premia', not: 'Todavía no', notSub: 'sin regaños',
+    of: (ok, n) => ok + ' aciertos de ' + n + ' intentos', goalReps: 'Haz hasta 10 repeticiones.',
+    up: '¡Nivel superado! Al terminar pasarás al siguiente.', upLast: '¡Ejercicio dominado!',
+    hard: 'Está costando. Haz el paso más fácil o descansa: terminar en positivo es lo importante.',
+    finish: 'Terminar sesión', easier: 'Bajar un nivel y terminar', cancel: 'Salir sin guardar',
+    history: (n) => n + ' sesiones registradas', endTip: 'Termina con algo que le salga bien.'
+  },
+  fr: {
+    title: 'Programme', intro: 'Six semaines. Chaque exercice a 4 niveaux : passez au suivant quand il réussit 8 fois sur 10.',
+    week: 'Semaine', locked: 'Se débloque quand tous les exercices de la semaine précédente atteignent le niveau 3.',
+    level: (n) => 'Niveau ' + n + ' sur 4', mastered: 'Maîtrisé',
+    levels: ['Obtenez-le avec de l’aide (friandise ou geste) dans un lieu calme.', 'Ajoutez le mot juste avant qu’il le fasse.', 'Demandez-le avec le mot seul, sans aide.', 'Demandez-le ailleurs ou avec des distractions.'],
+    goal: 'Objectif', steps: 'Comment faire', tip: 'Si c’est difficile', practice: 'S’entraîner maintenant', back: 'Retour',
+    todayTitle: 'Exercices du jour', doneToday: 'Fait aujourd’hui', allDone: 'Programme du jour terminé ! Reposez-vous et jouez un peu.',
+    noDiag: 'Faites le diagnostic pour adapter le programme. En attendant, vous commencez à la semaine 1.',
+    did: 'Réussi', didSub: 'marquez et récompensez', not: 'Pas encore', notSub: 'sans gronder',
+    of: (ok, n) => ok + ' réussites sur ' + n + ' essais', goalReps: 'Faites jusqu’à 10 répétitions.',
+    up: 'Niveau réussi ! À la fin, vous passerez au suivant.', upLast: 'Exercice maîtrisé !',
+    hard: 'C’est difficile. Simplifiez l’étape ou faites une pause : l’important est de finir sur une réussite.',
+    finish: 'Terminer la séance', easier: 'Baisser d’un niveau et terminer', cancel: 'Quitter sans enregistrer',
+    history: (n) => n + ' séances enregistrées', endTip: 'Terminez par quelque chose qu’il réussit.'
+  }
+},
+weeks: [
+  { es: 'Los cimientos', fr: 'Les bases', ex: [
+    { id: 'marcador', es: { name: 'Carga el marcador', goal: 'Que el clic (o «¡sí!») anuncie siempre un premio.', steps: ['Clic y premio, sin pedirle nada, unas 10 veces.', 'Si le asusta el ruido, amortígualo o usa una palabra.', 'Lo entiende cuando reacciona al oír el clic.'], tip: 'No marques mientras salta: espera a que tenga las cuatro patas en el suelo.' },
+      fr: { name: 'Charger le marqueur', goal: 'Que le clic (ou « oui ! ») annonce toujours une friandise.', steps: ['Clic puis friandise, sans rien demander, une dizaine de fois.', 'Si le bruit lui fait peur, atténuez-le ou utilisez un mot.', 'Il a compris quand il réagit en entendant le clic.'], tip: 'Ne marquez pas pendant qu’il saute : attendez ses quatre pattes au sol.' } },
+    { id: 'nombre', es: { name: 'Su nombre', goal: 'Que te mire al oír su nombre.', steps: ['Di su nombre una sola vez; si te mira, marca y premia.', 'Si no mira, no lo repitas: haz otro sonido.', 'Premia también cuando te mire sin que se lo pidas.'], tip: 'Si no responde a ningún sonido, consulta al veterinario por su oído.' },
+      fr: { name: 'Son nom', goal: 'Qu’il vous regarde quand il entend son nom.', steps: ['Dites son nom une seule fois ; s’il vous regarde, marquez et récompensez.', 'S’il ne regarde pas, ne répétez pas : faites un autre bruit.', 'Récompensez aussi quand il vous regarde sans qu’on le lui demande.'], tip: 'S’il ne réagit à aucun son, faites vérifier son audition par un vétérinaire.' } },
+    { id: 'sentado', es: { name: 'Sentado', goal: 'Que se siente cuando se lo pides.', steps: ['Espera a que se siente solo; marca y premia.', 'Retrocede unos pasos para que te siga y vuelva a sentarse.', 'Cuando lo ofrezca 8 de cada 10 veces, añade «sentado».'], tip: 'Si se levanta enseguida, da el premio rápido y bajo, junto a su hocico.' },
+      fr: { name: 'Assis', goal: 'Qu’il s’assoie quand vous le demandez.', steps: ['Attendez qu’il s’assoie de lui-même ; marquez et récompensez.', 'Reculez de quelques pas pour qu’il vous suive et se rassoie.', 'Quand il le propose 8 fois sur 10, ajoutez « assis ».'], tip: 'S’il se relève aussitôt, donnez la friandise vite et bas, près de sa truffe.' } },
+    { id: 'echado', es: { name: 'Echado', goal: 'Que se tumbe cuando se lo pides.', steps: ['Desde sentado, baja el premio despacio en vertical hasta el suelo.', 'Marca cuando los codos toquen el suelo.', 'Reduce el gesto poco a poco hasta que baste la palabra.'], tip: 'Si se levanta, baja más despacio y premia avances pequeños.' },
+      fr: { name: 'Couché', goal: 'Qu’il se couche quand vous le demandez.', steps: ['Depuis assis, descendez la friandise lentement à la verticale jusqu’au sol.', 'Marquez quand les coudes touchent le sol.', 'Réduisez le geste peu à peu jusqu’à ce que le mot suffise.'], tip: 'S’il se relève, descendez plus lentement et récompensez les petits progrès.' } },
+    { id: 'flexiones', es: { name: 'Flexiones de cachorro', goal: 'Alternar sentado y echado con soltura.', steps: ['Pide sentado, luego echado, luego sentado.', 'Al principio marca y premia cada posición.', 'Después pide varias seguidas antes de premiar.'], tip: 'Úsalo como calentamiento al empezar cada sesión.' },
+      fr: { name: 'Pompes du chiot', goal: 'Enchaîner assis et couché avec aisance.', steps: ['Demandez assis, puis couché, puis assis.', 'Au début, marquez et récompensez chaque position.', 'Ensuite, demandez-en plusieurs avant de récompenser.'], tip: 'Utilisez-le comme échauffement au début de chaque séance.' } }
+  ] },
+  { es: 'Venir y caminar', fr: 'Rappel et marche', ex: [
+    { id: 'ven', es: { name: 'Ven', goal: 'Que venga contento cuando lo llamas.', steps: ['En casa, sin distracciones, di «ven» y aléjate corriendo.', 'Marca cuando te siga y premia al llegar, con fiesta.', 'Corre cada vez menos; luego pide sentado al llegar.'], tip: 'Nunca lo llames para algo desagradable ni para terminar el juego.' },
+      fr: { name: 'Viens', goal: 'Qu’il vienne joyeusement quand vous l’appelez.', steps: ['À la maison, sans distractions, dites « viens » et éloignez-vous en courant.', 'Marquez quand il vous suit et récompensez à l’arrivée, avec enthousiasme.', 'Courez de moins en moins ; puis demandez assis à l’arrivée.'], tip: 'Ne l’appelez jamais pour une chose désagréable ni pour finir le jeu.' } },
+    { id: 'tocar', es: { name: 'Tocar mi mano', goal: 'Que toque tu palma con el hocico.', steps: ['Ofrece la palma abierta a la altura de su nariz.', 'Marca cuando la toque y premia.', 'Mueve la mano: más baja, más alta, más lejos.'], tip: 'Si mira la mano del premio, escóndela detrás de la espalda.' },
+      fr: { name: 'Toucher ma main', goal: 'Qu’il touche votre paume avec la truffe.', steps: ['Présentez la paume ouverte à hauteur de son nez.', 'Marquez quand il la touche et récompensez.', 'Déplacez la main : plus bas, plus haut, plus loin.'], tip: 'S’il fixe la main aux friandises, cachez-la dans votre dos.' } },
+    { id: 'nosaltar', es: { name: 'Saludar sin saltar', goal: 'Que salude sentado en vez de saltar encima.', steps: ['Si salta, date la vuelta y espera.', 'En cuanto se siente, marca, premia y salúdalo.', 'Practica con visitas que hagan lo mismo.'], tip: 'Premia también cuando se siente sin haber saltado antes.' },
+      fr: { name: 'Saluer sans sauter', goal: 'Qu’il salue assis au lieu de sauter.', steps: ['S’il saute, tournez-vous et attendez.', 'Dès qu’il s’assoit, marquez, récompensez et saluez-le.', 'Entraînez-vous avec des visiteurs qui font pareil.'], tip: 'Récompensez aussi quand il s’assoit sans avoir sauté avant.' } },
+    { id: 'pasear', es: { name: 'Pasear sin tirar', goal: 'Caminar con la correa floja.', steps: ['Si la correa se tensa, detente y espera.', 'Cuando se afloje o te mire, marca y premia a tu lado.', 'Cambia a menudo de dirección y premia cuando te siga.'], tip: 'Practica después de jugar, cuando tenga menos energía.' },
+      fr: { name: 'Marcher sans tirer', goal: 'Marcher en laisse détendue.', steps: ['Si la laisse se tend, arrêtez-vous et attendez.', 'Quand elle se détend ou qu’il vous regarde, marquez et récompensez à côté de vous.', 'Changez souvent de direction et récompensez quand il suit.'], tip: 'Entraînez-vous après le jeu, quand il a moins d’énergie.' } }
+  ] },
+  { es: 'Autocontrol', fr: 'Contrôle de soi', ex: [
+    { id: 'espera', es: { name: 'Espera', goal: 'Que no salga por la puerta hasta que lo invites.', steps: ['Ante una puerta segura, con él sentado, di «espera».', 'Acerca la mano al pomo; si no se mueve, marca y premia.', 'Abre poco a poco, cada vez más; al final invítalo a salir.'], tip: 'Si se levanta, di «uy» con calma y haz el paso más pequeño.' },
+      fr: { name: 'Attends', goal: 'Qu’il ne franchisse pas la porte avant d’y être invité.', steps: ['Devant une porte sûre, chien assis, dites « attends ».', 'Approchez la main de la poignée ; s’il ne bouge pas, marquez et récompensez.', 'Ouvrez peu à peu, de plus en plus ; à la fin, invitez-le à sortir.'], tip: 'S’il se lève, dites « oups » calmement et faites un pas plus petit.' } },
+    { id: 'tomalo', es: { name: 'Tómalo', goal: 'Que coja un objeto cuando se lo pides.', steps: ['Ofrece un premio diciendo «tómalo»; marca al cogerlo.', 'Pasa a un juguete que le guste.', 'Lánzalo cada vez más lejos.'], tip: 'Si no coge objetos, premia cualquier contacto de su boca con el juguete.' },
+      fr: { name: 'Prends', goal: 'Qu’il prenne un objet quand vous le demandez.', steps: ['Tendez une friandise en disant « prends » ; marquez quand il la saisit.', 'Passez à un jouet qu’il aime.', 'Lancez-le de plus en plus loin.'], tip: 'S’il ne prend pas d’objets, récompensez tout contact de sa gueule avec le jouet.' } },
+    { id: 'dejalo', es: { name: 'Déjalo', goal: 'Que deje en paz lo que le pides.', steps: ['Di «déjalo» y pisa un premio.', 'Cuando deje de intentarlo o aparte la cabeza, marca y premia con otro.', 'Destapa el premio poco a poco; si va a por él, vuelve a cubrirlo.'], tip: 'No regañes: solo cubre el premio y espera.' },
+      fr: { name: 'Laisse', goal: 'Qu’il laisse tranquille ce que vous lui indiquez.', steps: ['Dites « laisse » et posez le pied sur une friandise.', 'Quand il arrête d’essayer ou détourne la tête, marquez et récompensez avec une autre.', 'Découvrez la friandise peu à peu ; s’il fonce, recouvrez-la.'], tip: 'Ne grondez pas : recouvrez simplement la friandise et attendez.' } }
+  ] },
+  { es: 'Calma en casa', fr: 'Calme à la maison', ex: [
+    { id: 'sitio', es: { name: 'A tu sitio', goal: 'Que vaya a su alfombra y se eche.', steps: ['Pon una alfombra cerca y premia cualquier interés por ella.', 'Premia cuando se acerque, luego cuando se suba y luego cuando se eche.', 'Añade la palabra y envíalo desde más lejos.'], tip: 'Deja algún premio sorpresa en la alfombra cuando no mire.' },
+      fr: { name: 'À ta place', goal: 'Qu’il aille sur son tapis et s’y couche.', steps: ['Posez un tapis près de vous et récompensez tout intérêt pour lui.', 'Récompensez quand il s’approche, puis monte dessus, puis s’y couche.', 'Ajoutez le mot et envoyez-le de plus loin.'], tip: 'Déposez parfois une friandise surprise sur le tapis quand il ne regarde pas.' } },
+    { id: 'relajate', es: { name: 'Relájate', goal: 'Que se tumbe de lado, tranquilo.', steps: ['Con él echado, lleva el premio hacia su lomo para que se apoye en una cadera.', 'Sigue hasta que quede de lado con la cabeza en el suelo.', 'Acarícialo despacio mientras está así.'], tip: 'Si está tenso, premia giros de cabeza pequeños.' },
+      fr: { name: 'Détends-toi', goal: 'Qu’il s’allonge sur le côté, calme.', steps: ['Chien couché, amenez la friandise vers son dos pour qu’il bascule sur une hanche.', 'Continuez jusqu’à ce qu’il soit sur le côté, tête au sol.', 'Caressez-le lentement dans cette position.'], tip: 'S’il est tendu, récompensez de petits mouvements de tête.' } },
+    { id: 'quieto', es: { name: 'Quieto', goal: 'Que se quede en su posición hasta que lo liberes.', steps: ['Pide sentado, premia tras 1 segundo y di tu palabra de liberación.', 'Alarga el tiempo: 2, 4, 7, 10 segundos.', 'Luego añade distracciones y, al final, distancia.'], tip: 'Vuelve siempre junto a él para premiar y liberarlo.' },
+      fr: { name: 'Pas bouger', goal: 'Qu’il reste en position jusqu’à ce que vous le libériez.', steps: ['Demandez assis, récompensez après 1 seconde et dites votre mot de libération.', 'Allongez la durée : 2, 4, 7, 10 secondes.', 'Ajoutez ensuite des distractions, puis enfin de la distance.'], tip: 'Revenez toujours près de lui pour récompenser et libérer.' } },
+    { id: 'suelta', caution: true, es: { name: 'Suelta', goal: 'Que suelte lo que tiene en la boca.', steps: ['Cuando tenga un juguete, di «suelta» y acerca un premio.', 'Al soltarlo, marca, recoge el juguete y dale el premio.', 'Devuélvele el juguete para seguir jugando.'], tip: 'Si gruñe o se tensa al proteger cosas, no hagas este ejercicio: pide ayuda profesional.' },
+      fr: { name: 'Donne', goal: 'Qu’il lâche ce qu’il a dans la gueule.', steps: ['Quand il tient un jouet, dites « donne » et approchez une friandise.', 'Quand il lâche, marquez, ramassez le jouet et donnez la friandise.', 'Rendez-lui le jouet pour continuer à jouer.'], tip: 'S’il grogne ou se raidit pour protéger ses objets, ne faites pas cet exercice : faites-vous aider.' } }
+  ] },
+  { es: 'Con distracciones', fr: 'Avec des distractions', ex: [
+    { id: 'lado', es: { name: 'A mi lado', goal: 'Que pase de estar delante de ti a sentarse a tu lado.', steps: ['Con él sentado delante, da un paso atrás y guíalo con el premio.', 'Hazlo girar hacia ti y llévalo a tu lado.', 'Pide sentado, marca y premia.'], tip: 'Pon el premio justo donde quieres su hocico.' },
+      fr: { name: 'Au pied', goal: 'Qu’il passe de face à assis à côté de vous.', steps: ['Chien assis face à vous, reculez d’un pas et guidez-le avec la friandise.', 'Faites-le tourner vers vous et amenez-le à votre côté.', 'Demandez assis, marquez et récompensez.'], tip: 'Placez la friandise exactement où vous voulez sa truffe.' } },
+    { id: 'tentaciones', es: { name: 'Paseo de tentaciones', goal: 'Que ignore la comida que encuentra al pasear.', steps: ['Pon montoncitos de pienso separados en un suelo sin hierba.', 'Al verlos, di «déjalo» y detente sin tirar.', 'Cuando aparte la vista, marca y premia con algo mejor.'], tip: 'Sin correa solo cuando lo haga bien 8 de cada 10 veces con ella.' },
+      fr: { name: 'Allée des tentations', goal: 'Qu’il ignore la nourriture trouvée en promenade.', steps: ['Disposez de petits tas de croquettes espacés sur un sol sans herbe.', 'Quand il les voit, dites « laisse » et arrêtez-vous sans tirer.', 'Quand il détourne le regard, marquez et récompensez avec mieux.'], tip: 'Sans laisse seulement quand il réussit 8 fois sur 10 en laisse.' } },
+    { id: 'saltos', caution: true, puppy: true, es: { name: 'Saltar obstáculos', goal: 'Que salte por encima de un palo cuando se lo pides.', steps: ['Haz que pase andando sobre un palo en el suelo.', 'Súbelo unos centímetros y lanza un premio al otro lado.', 'Sube la altura poco a poco.'], tip: 'No con menores de un año ni con problemas físicos: consulta al veterinario la altura adecuada.' },
+      fr: { name: 'Sauter des obstacles', goal: 'Qu’il saute par-dessus un bâton sur demande.', steps: ['Faites-le passer en marchant sur un bâton posé au sol.', 'Surélevez-le de quelques centimètres et lancez une friandise de l’autre côté.', 'Montez la hauteur peu à peu.'], tip: 'Pas avant un an ni en cas de problème physique : demandez au vétérinaire la hauteur adaptée.' } }
+  ] },
+  { es: 'A distancia', fr: 'À distance', ex: [
+    { id: 'atras', es: { name: 'Atrás', goal: 'Que retroceda para dejarte pasar.', steps: ['Con él de pie frente a ti, lleva el premio hacia su pecho y avanza un paso.', 'Marca cada paso atrás.', 'Pide más pasos y luego añade la palabra.'], tip: 'Si retrocede torcido, practica junto a una pared.' },
+      fr: { name: 'Recule', goal: 'Qu’il recule pour vous laisser passer.', steps: ['Chien debout face à vous, amenez la friandise vers son poitrail et avancez d’un pas.', 'Marquez chaque pas en arrière.', 'Demandez plus de pas, puis ajoutez le mot.'], tip: 'S’il recule de travers, entraînez-vous le long d’un mur.' } },
+    { id: 'distancia', es: { name: 'Échate a distancia', goal: 'Que se tumbe aunque estés lejos.', steps: ['Con la correa atada, aléjate un paso y pide «echado».', 'Si se echa, marca, vuelve y premia.', 'Aumenta la distancia poco a poco; luego pídelo en movimiento.'], tip: 'A veces no pidas nada al alejarte, para que no se anticipe.' },
+      fr: { name: 'Couché à distance', goal: 'Qu’il se couche même si vous êtes loin.', steps: ['Laisse attachée, éloignez-vous d’un pas et demandez « couché ».', 'S’il se couche, marquez, revenez et récompensez.', 'Augmentez la distance peu à peu ; puis demandez-le en mouvement.'], tip: 'Parfois, ne demandez rien en vous éloignant, pour qu’il n’anticipe pas.' } },
+    { id: 'cae', es: { name: 'Déjalo cuando cae', goal: 'Que no se lance a por la comida que cae al suelo.', steps: ['Di «déjalo» y deja caer un premio detrás de ti.', 'Si va a por él, bloquéalo con tu cuerpo; marca cuando aparte la vista.', 'Después deja caer primero y di la palabra justo después.'], tip: 'Practícalo en la cocina: es donde más comida se cae.' },
+      fr: { name: 'Laisse ce qui tombe', goal: 'Qu’il ne se jette pas sur la nourriture qui tombe.', steps: ['Dites « laisse » et laissez tomber une friandise derrière vous.', 'S’il fonce, bloquez-le avec votre corps ; marquez quand il détourne le regard.', 'Ensuite, laissez tomber d’abord et dites le mot juste après.'], tip: 'Entraînez-vous en cuisine : c’est là que la nourriture tombe le plus.' } }
+  ] }
+]
+};

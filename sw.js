@@ -1,5 +1,6 @@
-const CACHE = 'perro-v1';
-const FILES = ['./', './index.html', './app.js', './contenido.js', './style.css', './manifest.webmanifest', './icon.svg'];
-self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))));
-self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))));
-self.addEventListener('fetch', (e) => e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request))));
+const CACHE = 'perro-v2';
+const FILES = ['./', './index.html', './app.js', './contenido.js', './programa.js', './style.css', './manifest.webmanifest', './icon.svg'];
+self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); });
+self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
+// Red primero para que las actualizaciones lleguen; caché si no hay conexión
+self.addEventListener('fetch', (e) => e.respondWith(fetch(e.request).then((r) => { const c = r.clone(); caches.open(CACHE).then((k) => k.put(e.request, c)); return r; }).catch(() => caches.match(e.request))));

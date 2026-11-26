@@ -5,7 +5,7 @@
 window.CONTENIDO = {
 es: {
   app: 'Mi perro',
-  tabs: ['Hoy', 'Comprender', 'Preguntar', 'Mi perro'],
+  tabs: ['Hoy', 'Programa', 'Comprender', 'Preguntar', 'Mi perro'],
   back: 'Volver', next: 'Siguiente', prev: 'Anterior',
   // Inicio
   hi: 'Hola', noName: 'tu perro', startDiag: 'Haz el diagnóstico inicial', redoDiag: 'Repetir el diagnóstico',
@@ -28,7 +28,7 @@ es: {
   food: 'Prueba premios más apetecibles y practica antes de comer.', toy: 'Reparte premios muy pequeños.',
   short: 'Dos sesiones de 5 minutos al día.', long: 'Varias sesiones de 5 a 15 minutos.',
   // Lecciones
-  lessonsTitle: 'Comprender', lessonsIntro: 'Lecciones cortas para entender qué le dice tu cuerpo a tu perro.',
+  lessonsTitle: 'Comprender', lessonsIntro: 'Lecciones cortas para entender cómo percibe el mundo tu perro y qué le dice tu cuerpo.',
   tryIt: 'Pruébalo hoy', right: 'Correcto.', wrong: 'Casi.', passed: 'Superada',
   source: 'Inspirado en Patricia McConnell, «Al otro extremo de la correa».',
   // Chat
@@ -44,7 +44,7 @@ es: {
 },
 fr: {
   app: 'Mon chien',
-  tabs: ['Aujourd’hui', 'Comprendre', 'Question', 'Mon chien'],
+  tabs: ['Aujourd’hui', 'Programme', 'Comprendre', 'Question', 'Mon chien'],
   back: 'Retour', next: 'Suivant', prev: 'Précédent',
   hi: 'Bonjour', noName: 'votre chien', startDiag: 'Faire le diagnostic initial', redoDiag: 'Refaire le diagnostic',
   todayTitle: 'Aujourd’hui', yourStart: 'Votre point de départ', lessonOfDay: 'Leçon suggérée',
@@ -64,7 +64,7 @@ fr: {
   fear: 'Utilisez un mot comme marqueur, ou un clic très doux.', calm: 'Vous pouvez utiliser le clicker comme marqueur.',
   food: 'Essayez des friandises plus appétentes et entraînez avant le repas.', toy: 'Donnez de très petites friandises.',
   short: 'Deux séances de 5 minutes par jour.', long: 'Plusieurs séances de 5 à 15 minutes.',
-  lessonsTitle: 'Comprendre', lessonsIntro: 'Des leçons courtes pour saisir ce que votre corps dit à votre chien.',
+  lessonsTitle: 'Comprendre', lessonsIntro: 'Des leçons courtes pour comprendre comment votre chien perçoit le monde et ce que votre corps lui dit.',
   tryIt: 'À essayer aujourd’hui', right: 'Bonne réponse.', wrong: 'Presque.', passed: 'Réussie',
   source: 'Inspiré de Patricia McConnell, « The Other End of the Leash ».',
   askTitle: 'Question', askHello: 'Dites-moi ce qui se passe avec votre chien. Je cherche si les livres en parlent et je vous dis où.',
@@ -84,8 +84,23 @@ lessons: [
   { es: { name: 'Llamar a tu perro', sub: 'Tu dirección importa', points: ['Los perros tienden a ir hacia donde apuntan tu cara y tus pies.', 'Avanzar hacia él mientras dices "ven" puede frenarlo.', 'Venir se enseña: no es algo que traiga aprendido.'], practice: 'En un lugar seguro, llama, da una palmada y aléjate. Premia con juego o comida.', q: 'Quieres que venga. ¿Hacia dónde te mueves?', a: 'En dirección contraria a él', b: 'Directo hacia él', why: 'Al alejarte lo invitas a seguirte.' },
     fr: { name: 'Rappeler son chien', sub: 'Votre direction compte', points: ['Les chiens vont plutôt là où pointent votre visage et vos pieds.', 'Avancer vers lui en disant « viens » peut le freiner.', 'Le rappel s’apprend : il n’est pas inné.'], practice: 'Dans un lieu sûr, appelez, tapez dans les mains et éloignez-vous. Récompensez par le jeu ou une friandise.', q: 'Vous voulez qu’il vienne. Dans quelle direction aller ?', a: 'À l’opposé de lui', b: 'Droit vers lui', why: 'En vous éloignant, vous l’invitez à vous suivre.' }, right: 'a' },
   { es: { name: 'Mirar de verdad', sub: 'Aprende a observarlo', points: ['Fíjate si su peso va hacia delante o hacia atrás.', 'Observa respiración, boca y ojos sin clavarle la mirada.', 'Rigidez, inmovilidad y mirada dura piden distancia.'], practice: 'Mira una sola parte de su cuerpo durante dos minutos y anota lo que cambia.', q: 'Un perro se queda rígido y te mira fijo. ¿Qué haces?', a: 'Lo acaricio para calmarlo', b: 'Me aparto y dejo de mirarlo', why: 'Da espacio. Si se repite, consulta a un profesional.' },
-    fr: { name: 'Savoir observer', sub: 'Apprendre à le regarder', points: ['Voyez si son poids se porte vers l’avant ou vers l’arrière.', 'Observez respiration, gueule et yeux sans le fixer.', 'Raideur, immobilité et regard dur demandent de la distance.'], practice: 'Observez une seule partie de son corps pendant deux minutes et notez ce qui change.', q: 'Un chien se raidit et vous fixe. Que faites-vous ?', a: 'Je le caresse pour le calmer', b: 'Je m’écarte et détourne le regard', why: 'Laissez-lui de l’espace. Si cela se répète, consultez un professionnel.' }, right: 'b' }
+    fr: { name: 'Savoir observer', sub: 'Apprendre à le regarder', points: ['Voyez si son poids se porte vers l’avant ou vers l’arrière.', 'Observez respiration, gueule et yeux sans le fixer.', 'Raideur, immobilité et regard dur demandent de la distance.'], practice: 'Observez une seule partie de son corps pendant deux minutes et notez ce qui change.', q: 'Un chien se raidit et vous fixe. Que faites-vous ?', a: 'Je le caresse pour le calmer', b: 'Je m’écarte et détourne le regard', why: 'Laissez-lui de l’espace. Si cela se répète, consultez un professionnel.' }, right: 'b' },
+  // ---- Alexandra Horowitz, «En la mente de un perro» / « Dans la tête d’un chien » (2009) ----
+  { src: 'h', es: { name: 'El mundo por la nariz', sub: 'Su sentido principal', points: ['Tu nariz tiene unos 6 millones de receptores olfativos; la de un sabueso, más de 300 millones.', 'Para él, cada objeto lleva la historia de quién lo tocó y cuándo.', 'Olfatear en el paseo no es perder el tiempo: es leer las noticias del barrio.'], practice: 'Haz un paseo «de olfato»: deja que él marque el ritmo y se pare donde quiera durante 10 minutos.', q: 'En el paseo se para a oler cada farola. ¿Qué haces?', a: 'Le dejo un rato: es su forma de explorar', b: 'Tiro de la correa para que avance', why: 'Olfatear lo cansa y lo calma. Puedes alternar tramos de olfato con tramos de caminar.' },
+    fr: { name: 'Le monde par le nez', sub: 'Son sens principal', points: ['Votre nez compte environ 6 millions de récepteurs olfactifs ; celui d’un chien de chasse, plus de 300 millions.', 'Pour lui, chaque objet porte l’histoire de qui l’a touché et quand.', 'Renifler en promenade n’est pas une perte de temps : c’est lire les nouvelles du quartier.'], practice: 'Faites une balade « flair » : laissez-le choisir le rythme et s’arrêter où il veut pendant 10 minutes.', q: 'En promenade, il s’arrête pour sentir chaque lampadaire. Que faites-vous ?', a: 'Je le laisse un moment : c’est sa façon d’explorer', b: 'Je tire sur la laisse pour avancer', why: 'Renifler le fatigue et l’apaise. Vous pouvez alterner moments de flair et moments de marche.' }, right: 'a' },
+  { src: 'h', es: { name: 'Lo que oye', sub: 'Tu tono dice mucho', points: ['Oye sonidos muy agudos que tú no oyes, como el zumbido de algunos aparatos.', 'Distingue bien la entonación: una pregunta animada no suena igual que una orden.', 'Lo que entiende es sobre todo el tono, no la frase entera.'], practice: 'Di su nombre con tono alegre y luego con tono plano. Fíjate en cómo cambia su reacción.', q: 'Quieres que venga. ¿Qué tono usas?', a: 'Alegre y animado', b: 'Serio y grave', why: 'Los tonos agudos y animados invitan a moverse y acercarse.' },
+    fr: { name: 'Ce qu’il entend', sub: 'Votre ton en dit long', points: ['Il entend des sons très aigus que vous n’entendez pas, comme le bourdonnement de certains appareils.', 'Il perçoit bien l’intonation : une question enjouée ne sonne pas comme un ordre.', 'Il comprend surtout le ton, pas la phrase entière.'], practice: 'Dites son nom d’un ton joyeux puis d’un ton plat. Observez comment sa réaction change.', q: 'Vous voulez qu’il vienne. Quel ton utilisez-vous ?', a: 'Joyeux et enjoué', b: 'Sérieux et grave', why: 'Les tons aigus et enjoués invitent à bouger et à s’approcher.' }, right: 'a' },
+  { src: 'h', es: { name: 'Lo que ve', sub: 'Otro mundo de colores', points: ['Ve sobre todo azules y amarillos; el rojo y el naranja le resultan apagados.', 'Detecta muy bien el movimiento y ve mejor que tú con poca luz.', 'Le cuesta ver lo que está muy cerca de su hocico.'], practice: 'Lanza un juguete azul y otro rojo sobre el césped. ¿Cuál encuentra antes?', q: 'No encuentra el juguete que tiene delante. ¿Por qué?', a: 'Porque es torpe', b: 'Porque de muy cerca ve peor', why: 'Ayúdale moviendo el juguete o dejándolo oler: el movimiento y el olor le guían.' },
+    fr: { name: 'Ce qu’il voit', sub: 'Un autre monde de couleurs', points: ['Il voit surtout les bleus et les jaunes ; le rouge et l’orange lui paraissent ternes.', 'Il repère très bien le mouvement et voit mieux que vous quand il fait sombre.', 'Il a du mal à voir ce qui est tout près de sa truffe.'], practice: 'Lancez un jouet bleu et un rouge sur la pelouse. Lequel trouve-t-il en premier ?', q: 'Il ne trouve pas le jouet juste devant lui. Pourquoi ?', a: 'Parce qu’il est maladroit', b: 'Parce que de très près il voit moins bien', why: 'Aidez-le en bougeant le jouet ou en le lui faisant sentir : le mouvement et l’odeur le guident.' }, right: 'b' },
+  { src: 'h', es: { name: 'Te observa', sub: 'Sabe dónde miras', points: ['Sigue tu mirada y tus gestos para encontrar cosas.', 'Nota si le estás prestando atención o no.', 'Muchas conductas, como ladrar o traerte cosas, buscan tu atención.'], practice: 'Esconde un premio bajo uno de dos vasos y señálalo. Comprueba si sigue tu gesto.', q: 'Ladra para que le mires. ¿Qué haces?', a: 'Le hablo para que se calle', b: 'Espero a que calle y entonces le hago caso', why: 'Tu atención es un premio: dásela cuando haga lo que quieres.' },
+    fr: { name: 'Il vous observe', sub: 'Il sait où vous regardez', points: ['Il suit votre regard et vos gestes pour trouver des choses.', 'Il remarque si vous lui prêtez attention ou non.', 'Beaucoup de comportements, comme aboyer ou vous apporter des objets, cherchent votre attention.'], practice: 'Cachez une friandise sous l’un de deux gobelets et pointez-le. Vérifiez s’il suit votre geste.', q: 'Il aboie pour que vous le regardiez. Que faites-vous ?', a: 'Je lui parle pour qu’il se taise', b: 'J’attends qu’il se taise, puis je m’occupe de lui', why: 'Votre attention est une récompense : donnez-la quand il fait ce que vous souhaitez.' }, right: 'b' },
+  { src: 'h', es: { name: 'Caricias que gustan', sub: 'Cada perro tiene las suyas', points: ['No a todos los perros les gustan las caricias, y depende de cómo se sientan.', 'Un toque firme y lento suele relajar; uno muy suave puede excitar o molestar.', 'Un perro asustado o enfermo puede reaccionar mal al contacto.'], practice: 'Acarícialo 3 segundos y para. Si se acerca o te empuja, quiere más; si se aparta, ya basta.', q: 'Se aparta cuando lo acaricias en la cabeza. ¿Qué haces?', a: 'Pruebo en el pecho o el lomo, despacio', b: 'Insisto hasta que se acostumbre', why: 'Observa dónde le gusta y deja que él busque el contacto.' },
+    fr: { name: 'Des caresses qui plaisent', sub: 'Chaque chien a ses préférences', points: ['Tous les chiens n’aiment pas les caresses, et cela dépend de leur état.', 'Un geste ferme et lent détend souvent ; un geste très léger peut exciter ou agacer.', 'Un chien effrayé ou malade peut mal réagir au contact.'], practice: 'Caressez-le 3 secondes puis arrêtez. S’il revient ou vous pousse, il en veut encore ; s’il s’écarte, ça suffit.', q: 'Il s’écarte quand vous lui caressez la tête. Que faites-vous ?', a: 'J’essaie le poitrail ou le dos, lentement', b: 'J’insiste jusqu’à ce qu’il s’habitue', why: 'Observez où il aime être touché et laissez-le chercher le contact.' }, right: 'a' }
 ],
+sources: {
+  es: { m: 'Inspirado en Patricia McConnell, «Al otro extremo de la correa».', h: 'Inspirado en Alexandra Horowitz, «En la mente de un perro».' },
+  fr: { m: 'Inspiré de Patricia McConnell, « The Other End of the Leash ».', h: 'Inspiré d’Alexandra Horowitz, « Dans la tête d’un chien ».' }
+},
 fichas: [
   { keys: ['muerd', 'mordi', 'grun', 'mord', 'grogn', 'agres'],
     es: { chip: 'Gruñe o muerde', a: 'No intentes resolverlo solo. Da distancia, evita la situación que lo provoca y busca ayuda profesional y veterinaria.', s: 'McConnell, cap. 2' },
@@ -119,6 +134,21 @@ fichas: [
     fr: { chip: 'Tendu avec les autres chiens', a: 'Détendez votre visage, respirez lentement, relâchez la laisse et éloignez-vous au lieu de vous pencher vers eux. Votre tension se transmet.', s: 'McConnell, chap. 2' } },
   { keys: ['salta', 'encima', 'saute', 'sauter', 'regazo', 'genoux'],
     es: { chip: 'Se me sube encima', a: 'Manos pegadas al cuerpo, ocupa el espacio con el hombro o la cadera antes de que salte y premia cuando tenga las cuatro patas en el suelo.', s: 'McConnell, cap. 2 · Miller, cap. 10' },
-    fr: { chip: 'Il me saute dessus', a: 'Mains contre le corps, occupez l’espace avec l’épaule ou la hanche avant qu’il saute, et récompensez quand ses quatre pattes sont au sol.', s: 'McConnell, chap. 2 · Miller, chap. 10' } }
+    fr: { chip: 'Il me saute dessus', a: 'Mains contre le corps, occupez l’espace avec l’épaule ou la hanche avant qu’il saute, et récompensez quand ses quatre pattes sont au sol.', s: 'McConnell, chap. 2 · Miller, chap. 10' } },
+  { keys: ['olfat', 'huele', 'oler', 'olisq', 'renifl', 'sent tout', 'flair'],
+    es: { chip: 'Lo huele todo en el paseo', a: 'Es normal: el olfato es su sentido principal. Dale ratos para olfatear y alterna con tramos de caminar a tu lado.', s: 'Horowitz, «El olor»' },
+    fr: { chip: 'Il renifle tout en promenade', a: 'C’est normal : l’odorat est son sens principal. Accordez-lui des moments de flair en alternance avec la marche à vos côtés.', s: 'Horowitz, chapitre sur l’odorat' } },
+  { keys: ['no encuentra', 'delante', 'trouve pas', 'devant lui'],
+    es: { chip: 'No ve el juguete delante', a: 'De muy cerca ve peor que tú. Mueve el juguete o deja que lo huela; el movimiento y el olor le ayudan.', s: 'Horowitz, «La vista»' },
+    fr: { chip: 'Il ne voit pas le jouet devant lui', a: 'De très près, il voit moins bien que vous. Bougez le jouet ou laissez-le le sentir ; le mouvement et l’odeur l’aident.', s: 'Horowitz, chapitre sur la vue' } },
+  { keys: ['color', 'rojo', 'couleur', 'rouge'],
+    es: { chip: '¿Qué colores ve?', a: 'Sobre todo azules y amarillos. Un juguete rojo sobre la hierba le cuesta más de distinguir que uno azul.', s: 'Horowitz, «La vista»' },
+    fr: { chip: 'Quelles couleurs voit-il ?', a: 'Surtout les bleus et les jaunes. Un jouet rouge dans l’herbe est plus difficile à repérer qu’un bleu.', s: 'Horowitz, chapitre sur la vue' } },
+  { keys: ['acarici', 'caricia', 'caress', 'toucher'],
+    es: { chip: 'No le gustan las caricias', a: 'Cada perro tiene sus preferencias. Prueba toques lentos y firmes en el pecho o el lomo y para si se aparta.', s: 'Horowitz, epílogo' },
+    fr: { chip: 'Il n’aime pas les caresses', a: 'Chaque chien a ses préférences. Essayez des gestes lents et fermes sur le poitrail ou le dos, et arrêtez s’il s’écarte.', s: 'Horowitz, épilogue' } },
+  { keys: ['ladra para', 'llamar la atencion', 'me trae', 'attention', 'aboie pour'],
+    es: { chip: 'Ladra para que le haga caso', a: 'Busca tu atención. No respondas mientras ladra; cuando calle, entonces sí hazle caso.', s: 'Horowitz, «Vistos por el perro»' },
+    fr: { chip: 'Il aboie pour que je m’occupe de lui', a: 'Il cherche votre attention. Ne répondez pas pendant qu’il aboie ; quand il se tait, occupez-vous de lui.', s: 'Horowitz, chapitre sur l’attention' } }
 ]
 };
