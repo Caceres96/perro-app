@@ -61,3 +61,23 @@ ol.lv li.now{color:#17211B;font-weight:700}
 .hit.no{background:#fff;color:#8A3D10;border:2px solid #9A4514}
 .hit small{font-size:13px;font-weight:500}
 details summary{cursor:pointer;min-height:28px}
+details[open] summary{margin-bottom:8px}
+details .opt{margin-top:8px}
+.opt.pro{background:#FBE9DC;color:#6E300C}
+.chip.on{background:#1F4D3A;color:#fff}
+.chip.off{background:#F3F5F1;color:#55645A;cursor:default}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;color:#1F4D3A}
+textarea,input[type=month]{width:100%;border:2px solid #B9C7BB;border-radius:12px;padding:10px 12px;font:inherit;background:#fff}
+.field{display:flex;flex-direction:column;gap:6px}
+.field input[type=text]{width:100%}
+button.perro{cursor:pointer}
+.stats .card{text-align:center;padding:12px 8px}
+.big2{font-size:30px;font-weight:800;color:#1F4D3A;line-height:1.1}
+.scroll{overflow-x:auto}
+.grid7{border-collapse:separate;border-spacing:3px;font-size:13px;text-align:center;width:100%}
+.grid7 th{font-weight:600}
+.grid7 tbody th{text-align:left;max-width:120px;font-size:12px}
+.grid7 td{border-radius:6px;padding:8px 2px;min-width:30px;background:#F3F5F1}
+.grid7 td.hi{background:#1F4D3A;color:#fff}
+.grid7 td.mid{background:#B9D6C1}
+.grid7 td.lo{background:#F5D5C0}

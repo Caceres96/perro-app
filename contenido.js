@@ -5,7 +5,7 @@
 window.CONTENIDO = {
 es: {
   app: 'Mi perro',
-  tabs: ['Hoy', 'Programa', 'Comprender', 'Preguntar', 'Mi perro'],
+  tabs: ['Hoy', 'Programa', 'Progreso', 'Comprender', 'Preguntar'],
   back: 'Volver', next: 'Siguiente', prev: 'Anterior',
   // Inicio
   hi: 'Hola', noName: 'tu perro', startDiag: 'Haz el diagnóstico inicial', redoDiag: 'Repetir el diagnóstico',
@@ -44,7 +44,7 @@ es: {
 },
 fr: {
   app: 'Mon chien',
-  tabs: ['Aujourd’hui', 'Programme', 'Comprendre', 'Question', 'Mon chien'],
+  tabs: ['Aujourd’hui', 'Programme', 'Progrès', 'Comprendre', 'Question'],
   back: 'Retour', next: 'Suivant', prev: 'Précédent',
   hi: 'Bonjour', noName: 'votre chien', startDiag: 'Faire le diagnostic initial', redoDiag: 'Refaire le diagnostic',
   todayTitle: 'Aujourd’hui', yourStart: 'Votre point de départ', lessonOfDay: 'Leçon suggérée',
