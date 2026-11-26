@@ -1,0 +1,43 @@
+*{box-sizing:border-box}
+body{margin:0;background:#F3F5F1;color:#17211B;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:520px;margin-inline:auto;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
+.lang{display:flex;gap:6px}
+button,input{font:inherit}
+.lang button{width:48px;height:44px;border:2px solid #1F4D3A;border-radius:12px;background:#fff;color:#1F4D3A;font-weight:700;cursor:pointer}
+.lang button.on{background:#1F4D3A;color:#fff}
+main{flex:1;padding:4px 18px 96px;display:flex;flex-direction:column;gap:12px}
+h1{margin:0;font-size:28px;line-height:1.2}
+.muted{color:#55645A;font-size:15px}
+.card{background:#fff;border-radius:16px;padding:14px 16px}
+.warn{background:#FBE9DC;color:#6E300C;border-radius:16px;padding:14px 16px;font-weight:600}
+.ok{background:#D8EBDD;border-radius:16px;padding:14px 16px}
+.hero{background:#1F4D3A;color:#fff;border-radius:18px;padding:16px;font-weight:700}
+.opt{min-height:56px;text-align:left;border:0;border-radius:16px;background:#fff;padding:12px 16px;font-weight:600;color:#17211B;cursor:pointer;width:100%}
+.opt:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px solid #9A4514;outline-offset:2px}
+.btn{min-height:48px;border:0;border-radius:14px;background:#1F4D3A;color:#fff;font-weight:700;padding:0 16px;cursor:pointer}
+.btn.soft{background:#E1EBE2;color:#1F4D3A}
+.row{display:flex;gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chip{min-height:44px;border:0;border-radius:22px;background:#E1EBE2;color:#1F4D3A;padding:8px 14px;font-weight:600;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.bubble{border-radius:16px;padding:12px 14px;background:#fff}
+.bubble.me{align-self:flex-end;background:#1F4D3A;color:#fff;max-width:85%}
+.src{font-size:13px;font-weight:700;color:#8A3D10;margin-top:6px}
+input[type=text]{flex:1;min-width:0;height:48px;border:2px solid #B9C7BB;border-radius:14px;padding:0 14px}
+ul{margin:0;padding-left:20px}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #DDE4DC;padding:8px 8px 14px}
+.tabs button{height:48px;border:0;background:none;color:#55645A;font-size:13px;border-radius:12px;cursor:pointer}
+.tabs button.on{background:#E1EBE2;color:#17211B;font-weight:700}
+.stage{height:280px;display:flex;align-items:center;justify-content:center}
+.perro{width:220px;height:220px;border-radius:50%;overflow:hidden;border:8px solid #fff;background:#D5E0D6;display:flex;align-items:center;justify-content:center;text-align:center;color:#1F4D3A;font-weight:600;padding:0}
+.perro img{width:100%;height:100%;object-fit:cover}
+.perro.idle{animation:respira 3s ease-in-out infinite}
+.perro.hello{animation:saluda .8s ease-in-out 3}
+.perro.party{animation:celebra .7s ease-in-out 4}
+.perro.sleep{animation:duerme 5s ease-in-out infinite}
+@keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes saluda{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes celebra{0%,100%{transform:translateY(0)}40%{transform:translateY(-40px) scale(1.08)}70%{transform:scale(.96)}}
+@keyframes duerme{0%,100%{transform:rotate(-8deg) scale(.95)}50%{transform:rotate(-8deg) scale(.99)}}
+@media (prefers-reduced-motion:reduce){.perro{animation:none!important}}
+.small{font-size:13px;color:#55645A}
